@@ -9,35 +9,177 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101217;color:#f4f5f7;font-family:Arial;padding:24px}
-.app{max-width:1200px;margin:auto}
-h1{color:#7c6cff;font-size:42px;margin:0 0 5px}
-.subtitle{color:#9ca3b1}
-.toolbar{display:flex;align-items:center;gap:10px;margin:25px 0}
-.toolbar h2{flex:1;text-align:center}
-button{border:0;border-radius:8px;padding:11px 15px;background:#292e3a;color:white;font-weight:bold;cursor:pointer}
-.calendar{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.day{background:#1b1f28;border-radius:12px;padding:13px;min-height:450px}
-.today{outline:2px solid #7c6cff}
-.day-name{color:#9ca3b1;font-weight:bold}
-.day-number{font-size:26px;margin:7px 0 20px}
-.assignment{background:#252a35;border-left:5px solid var(--color);border-radius:8px;padding:10px;margin:10px 0}
-.assignment.done{opacity:.45;text-decoration:line-through}
-.assignment input{margin-right:7px}
-.class-name{font-size:12px;color:var(--color);margin-top:7px}
-.add-box{background:#1b1f28;border-radius:12px;padding:18px;margin-top:22px}
-input,select{padding:11px;border-radius:7px;border:1px solid #414858;background:#252a35;color:white;margin:5px;width:220px}
-.add-button{background:#7c6cff}
+
+body{
+  margin:0;
+  padding:24px;
+  color:#f4f5f7;
+  font-family:Arial;
+  background:#101217;
+  transition:background .4s ease;
+}
+
+body.tech{
+  background:
+    linear-gradient(rgba(16,18,23,.88),rgba(16,18,23,.88)),
+    repeating-linear-gradient(
+      45deg,
+      #101217 0,
+      #101217 10px,
+      #171b25 10px,
+      #171b25 12px
+    );
+}
+
+body.nature{
+  background:
+    linear-gradient(rgba(20,70,40,.72),rgba(8,35,22,.88)),
+    radial-gradient(circle at 20% 20%,#64b96b,transparent 25%),
+    radial-gradient(circle at 80% 10%,#2c8c55,transparent 30%),
+    #123b25;
+}
+
+body.underwater{
+  background:
+    linear-gradient(rgba(0,75,115,.62),rgba(0,20,55,.9)),
+    radial-gradient(circle at 25% 20%,#36c9e8,transparent 18%),
+    radial-gradient(circle at 75% 65%,#1266b0,transparent 30%),
+    #031c3c;
+}
+
+.app{
+  max-width:1200px;
+  margin:auto
+}
+
+h1{
+  color:#7c6cff;
+  font-size:42px;
+  margin:0 0 5px
+}
+
+.subtitle{
+  color:#c3c9d4
+}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:25px 0
+}
+
+.toolbar h2{
+  flex:1;
+  text-align:center
+}
+
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 15px;
+  background:#292e3a;
+  color:white;
+  font-weight:bold;
+  cursor:pointer
+}
+
+button:hover{
+  filter:brightness(1.2)
+}
+
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px
+}
+
+.day{
+  background:rgba(27,31,40,.93);
+  border-radius:12px;
+  padding:13px;
+  min-height:450px
+}
+
+.today{
+  outline:2px solid #7c6cff
+}
+
+.day-name{
+  color:#b5bdca;
+  font-weight:bold
+}
+
+.day-number{
+  font-size:26px;
+  margin:7px 0 20px
+}
+
+.assignment{
+  background:#252a35;
+  border-left:5px solid var(--color);
+  border-radius:8px;
+  padding:10px;
+  margin:10px 0
+}
+
+.assignment.done{
+  opacity:.45;
+  text-decoration:line-through
+}
+
+.assignment input{
+  margin-right:7px
+}
+
+.class-name{
+  font-size:12px;
+  color:var(--color);
+  margin-top:7px
+}
+
+.add-box{
+  background:rgba(27,31,40,.93);
+  border-radius:12px;
+  padding:18px;
+  margin-top:22px
+}
+
+input,select{
+  padding:11px;
+  border-radius:7px;
+  border:1px solid #414858;
+  background:#252a35;
+  color:white;
+  margin:5px;
+  width:220px
+}
+
+.add-button{
+  background:#7c6cff
+}
+
+.theme-button{
+  background:#168fc0
+}
 
 @media(max-width:800px){
-  .calendar{grid-template-columns:1fr}
-  .toolbar{flex-wrap:wrap}
-  .toolbar h2{min-width:100%}
+  .calendar{
+    grid-template-columns:1fr
+  }
+
+  .toolbar{
+    flex-wrap:wrap
+  }
+
+  .toolbar h2{
+    min-width:100%
+  }
 }
 </style>
 </head>
 
-<body>
+<body class="tech">
 <div class="app">
   <h1>StudyCal</h1>
   <div class="subtitle">Your school assignments</div>
@@ -47,6 +189,9 @@ input,select{padding:11px;border-radius:7px;border:1px solid #414858;background:
     <h2 id="weekTitle"></h2>
     <button onclick="moveWeek(7)">Next →</button>
     <button onclick="goToday()">Today</button>
+    <button class="theme-button" onclick="changeBackground()">
+      Background: Tech
+    </button>
   </div>
 
   <div id="calendar" class="calendar"></div>
@@ -67,6 +212,7 @@ input,select{padding:11px;border-radius:7px;border:1px solid #414858;background:
     </select>
 
     <input id="assignmentDate" type="date">
+
     <button class="add-button" onclick="addAssignment()">＋ Add</button>
   </div>
 </div>
@@ -85,6 +231,10 @@ const colors = {
   IXL:"#f2994a"
 };
 
+const backgrounds = ["tech", "nature", "underwater"];
+let currentBackground =
+  localStorage.getItem("studycalBackground") || "tech";
+
 function dateKey(d){
   return d.toISOString().slice(0,10);
 }
@@ -99,6 +249,26 @@ function monday(d){
 
 function save(){
   localStorage.setItem("studycal", JSON.stringify(assignments));
+}
+
+function updateBackground(){
+  document.body.classList.remove("tech", "nature", "underwater");
+  document.body.classList.add(currentBackground);
+
+  document.querySelector(".theme-button").textContent =
+    "Background: " +
+    currentBackground.charAt(0).toUpperCase() +
+    currentBackground.slice(1);
+}
+
+function changeBackground(){
+  let currentIndex = backgrounds.indexOf(currentBackground);
+
+  currentBackground =
+    backgrounds[(currentIndex + 1) % backgrounds.length];
+
+  localStorage.setItem("studycalBackground", currentBackground);
+  updateBackground();
 }
 
 function addRepeatingAssignments(){
@@ -129,7 +299,7 @@ function addRepeatingAssignments(){
       add("Spanish flashcards", "Spanish");
     }
 
-    // Spanish lessons on Monday and Thursday
+    // Monday and Thursday
     if(day === 1 || day === 4){
       add("Spanish lesson", "Spanish");
     }
@@ -243,6 +413,7 @@ function addAssignment(){
   });
 
   save();
+
   document.getElementById("assignmentName").value = "";
   render();
 }
@@ -258,6 +429,7 @@ function goToday(){
 }
 
 addRepeatingAssignments();
+updateBackground();
 render();
 </script>
 </body>
