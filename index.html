@@ -4,525 +4,703 @@
             <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudyCal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyCal</title>
 
-<style>
-*{box-sizing:border-box}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body{
-  margin:0;
-  padding:24px;
-  color:#f4f5f7;
-  font-family:Arial,sans-serif;
-  background:#101217;
-  transition:background .4s ease;
-}
+    body {
+      margin: 0;
+      padding: 24px;
+      color: #f4f5f7;
+      font-family: Arial, sans-serif;
+      background: #101217;
+      transition: background 0.4s ease;
+    }
 
-body.tech{
-  background-color:#101217;
-  background-image:
-    linear-gradient(90deg,rgba(124,108,255,.18) 1px,transparent 1px),
-    linear-gradient(rgba(124,108,255,.18) 1px,transparent 1px),
-    linear-gradient(90deg,transparent 48%,rgba(77,156,255,.35) 49%,rgba(77,156,255,.35) 51%,transparent 52%),
-    linear-gradient(transparent 48%,rgba(77,156,255,.35) 49%,rgba(77,156,255,.35) 51%,transparent 52%);
-  background-size:40px 40px,40px 40px,80px 80px,80px 80px;
-}
+    body.tech {
+      background-color: #101217;
+      background-image:
+        linear-gradient(90deg, rgba(124,108,255,.18) 1px, transparent 1px),
+        linear-gradient(rgba(124,108,255,.18) 1px, transparent 1px),
+        linear-gradient(90deg, transparent 48%, rgba(77,156,255,.35) 49%, rgba(77,156,255,.35) 51%, transparent 52%),
+        linear-gradient(transparent 48%, rgba(77,156,255,.35) 49%, rgba(77,156,255,.35) 51%, transparent 52%);
+      background-size: 40px 40px, 40px 40px, 80px 80px, 80px 80px;
+    }
 
-body.nature{
-  background-color:#102719;
-  background-image:
-    radial-gradient(ellipse at 20% 30%,transparent 0 12px,#5c9f62 13px 15px,transparent 16px),
-    radial-gradient(ellipse at 75% 70%,transparent 0 14px,#397a49 15px 17px,transparent 18px),
-    radial-gradient(ellipse at 55% 15%,transparent 0 10px,#78b86c 11px 13px,transparent 14px),
-    repeating-linear-gradient(65deg,transparent 0 35px,rgba(105,180,104,.3) 36px 38px,transparent 39px 75px);
-  background-size:120px 120px,170px 170px,100px 100px,210px 210px;
-}
+    body.nature {
+      background-color: #102719;
+      background-image:
+        radial-gradient(ellipse at 20% 30%, transparent 0 12px, #5c9f62 13px 15px, transparent 16px),
+        radial-gradient(ellipse at 75% 70%, transparent 0 14px, #397a49 15px 17px, transparent 18px),
+        radial-gradient(ellipse at 55% 15%, transparent 0 10px, #78b86c 11px 13px, transparent 14px),
+        repeating-linear-gradient(65deg, transparent 0 35px, rgba(105,180,104,.3) 36px 38px, transparent 39px 75px);
+      background-size: 120px 120px, 170px 170px, 100px 100px, 210px 210px;
+    }
 
-body.underwater{
-  background-color:#062c4a;
-  background-image:
-    radial-gradient(circle at 20px 30px,transparent 0 7px,rgba(150,235,255,.7) 8px 10px,transparent 11px),
-    radial-gradient(circle at 90px 80px,transparent 0 12px,rgba(120,220,255,.5) 13px 15px,transparent 16px),
-    radial-gradient(circle at 160px 40px,transparent 0 5px,rgba(190,245,255,.7) 6px 8px,transparent 9px),
-    repeating-radial-gradient(ellipse at 50% 100%,transparent 0 25px,rgba(41,160,190,.35) 26px 29px,transparent 30px 55px),
-    repeating-linear-gradient(80deg,transparent 0 60px,rgba(35,150,115,.45) 61px 65px,transparent 66px 110px);
-  background-size:180px 150px,240px 200px,190px 170px,100% 180px,150px 100%;
-}
+    body.underwater {
+      background-color: #062c4a;
+      background-image:
+        radial-gradient(circle at 20px 30px, transparent 0 7px, rgba(150,235,255,.7) 8px 10px, transparent 11px),
+        radial-gradient(circle at 90px 80px, transparent 0 12px, rgba(120,220,255,.5) 13px 15px, transparent 16px),
+        radial-gradient(circle at 160px 40px, transparent 0 5px, rgba(190,245,255,.7) 6px 8px, transparent 9px),
+        repeating-radial-gradient(ellipse at 50% 100%, transparent 0 25px, rgba(41,160,190,.35) 26px 29px, transparent 30px 55px),
+        repeating-linear-gradient(80deg, transparent 0 60px, rgba(35,150,115,.45) 61px 65px, transparent 66px 110px);
+      background-size: 180px 150px, 240px 200px, 190px 170px, 100% 180px, 150px 100%;
+    }
 
-.app{
-  max-width:1200px;
-  margin:auto
-}
+    body.city {
+      background-color: #171923;
+      background-image:
+        linear-gradient(#252936 2px, transparent 2px),
+        linear-gradient(90deg, #252936 2px, transparent 2px),
+        linear-gradient(160deg, transparent 65%, #343a4d 66%),
+        linear-gradient(20deg, transparent 72%, #202532 73%);
+      background-size: 55px 55px, 55px 55px, 180px 180px, 220px 220px;
+    }
 
-h1{
-  color:#7c6cff;
-  font-size:42px;
-  margin:0 0 5px
-}
+    body.landscapes {
+      background-color: #183b59;
+      background-image:
+        linear-gradient(to bottom, transparent 0 48%, #4b8c52 49% 65%, #1b5737 66%),
+        linear-gradient(145deg, transparent 0 53%, #294c38 54% 68%, transparent 69%),
+        linear-gradient(35deg, transparent 0 55%, #356b45 56% 70%, transparent 71%);
+      background-size: 100% 100%, 260px 220px, 300px 240px;
+    }
 
-.subtitle{
-  color:#c3c9d4
-}
+    body.code {
+      background-color: #080b10;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(0,255,150,.08) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(0,170,255,.07) 0 1px, transparent 1px 38px),
+        radial-gradient(circle at 20% 30%, #00ff9955 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 70%, #00aaff55 0 2px, transparent 3px);
+      background-size: auto, auto, 180px 180px, 240px 240px;
+    }
 
-.toolbar{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:25px 0
-}
+    body.sunset {
+      background-color: #351b3d;
+      background-image:
+        radial-gradient(circle at 50% 72%, #ffcf70 0 45px, transparent 46px),
+        linear-gradient(to bottom, #251447 0 35%, #8e3f70 55%, #f08a65 72%, #26203c 73%);
+      background-size: 100% 100%;
+    }
 
-.toolbar h2{
-  flex:1;
-  text-align:center
-}
+    body.galaxy {
+      background-color: #08051c;
+      background-image:
+        radial-gradient(circle at 20% 25%, white 0 1px, transparent 2px),
+        radial-gradient(circle at 75% 35%, #bba7ff 0 1px, transparent 2px),
+        radial-gradient(circle at 45% 80%, white 0 1px, transparent 2px),
+        radial-gradient(ellipse at center, transparent 20%, rgba(111,75,170,.45) 48%, transparent 70%),
+        linear-gradient(135deg, #09051c, #1d1745, #060817);
+      background-size: 130px 140px, 180px 160px, 220px 200px, 100% 100%, 100% 100%;
+    }
 
-button{
-  border:0;
-  border-radius:8px;
-  padding:11px 15px;
-  background:#292e3a;
-  color:white;
-  font-weight:bold;
-  cursor:pointer
-}
+    body.aurora {
+      background-color: #061b2b;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(0,255,180,.5), transparent 35%),
+        radial-gradient(ellipse at 75% 30%, rgba(100,80,255,.5), transparent 35%),
+        radial-gradient(ellipse at 50% 85%, rgba(0,190,255,.35), transparent 45%),
+        linear-gradient(135deg, #061b2b, #101044, #062d32);
+    }
 
-button:hover{
-  filter:brightness(1.2)
-}
+    body.desert {
+      background-color: #d89055;
+      background-image:
+        linear-gradient(to bottom, #f3b56e 0 48%, #d47b4d 49% 68%, #70402f 69%),
+        linear-gradient(160deg, transparent 0 55%, #9c5739 56% 70%, transparent 71%),
+        linear-gradient(25deg, transparent 0 60%, #b96842 61% 74%, transparent 75%);
+      background-size: 100% 100%, 260px 220px, 300px 240px;
+    }
 
-.theme-button{
-  background:#168fc0
-}
+    body.blossom {
+      background-color: #24344f;
+      background-image:
+        radial-gradient(circle at 20px 25px, #ffb6c9 0 7px, transparent 8px),
+        radial-gradient(circle at 75px 80px, #ffd2df 0 6px, transparent 7px),
+        radial-gradient(circle at 140px 40px, #f78eae 0 8px, transparent 9px),
+        linear-gradient(115deg, transparent 0 45%, #392f45 46% 49%, transparent 50%),
+        linear-gradient(to bottom, #536d91, #28384e);
+      background-size: 120px 120px, 170px 150px, 200px 180px, 180px 220px, 100% 100%;
+    }
 
-.due-today{
-  background:rgba(27,31,40,.94);
-  border-radius:12px;
-  padding:18px;
-  margin:20px 0;
-  border-left:5px solid #7c6cff;
-}
+    body.neon {
+      background-color: #090014;
+      background-image:
+        linear-gradient(90deg, transparent 49%, rgba(255,0,200,.5) 50%, transparent 51%),
+        linear-gradient(transparent 49%, rgba(0,220,255,.5) 50%, transparent 51%),
+        radial-gradient(circle at 20% 30%, #ff00aa55 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 70%, #00eaff55 0 3px, transparent 4px);
+      background-size: 70px 70px, 70px 70px, 180px 180px, 220px 220px;
+    }
 
-.due-today h2{
-  margin-top:0;
-  color:#7c6cff;
-}
+    .app {
+      max-width: 1200px;
+      margin: auto;
+    }
 
-.due-today li{
-  margin:8px 0;
-}
+    h1 {
+      color: #7c6cff;
+      font-size: 42px;
+      margin: 0 0 5px;
+    }
 
-.due-today .complete{
-  opacity:.5;
-  text-decoration:line-through;
-}
+    .subtitle {
+      color: #c3c9d4;
+    }
 
-.no-assignments{
-  color:#b5bdca;
-}
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0;
+    }
 
-.calendar{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:12px
-}
+    .toolbar h2 {
+      flex: 1;
+      text-align: center;
+    }
 
-.day{
-  background:rgba(27,31,40,.94);
-  border-radius:12px;
-  padding:13px;
-  min-height:450px
-}
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 15px;
+      background: #292e3a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-.today{
-  outline:2px solid #7c6cff
-}
+    button:hover {
+      filter: brightness(1.2);
+    }
 
-.day-name{
-  color:#b5bdca;
-  font-weight:bold
-}
+    .theme-button {
+      background: #168fc0;
+    }
 
-.day-number{
-  font-size:26px;
-  margin:7px 0 20px
-}
+    .due-today,
+    .day,
+    .add-box {
+      background: rgba(27,31,40,.94);
+      border-radius: 12px;
+    }
 
-.assignment{
-  background:#252a35;
-  border-left:5px solid var(--color);
-  border-radius:8px;
-  padding:10px;
-  margin:10px 0
-}
+    .due-today {
+      padding: 18px;
+      margin: 20px 0;
+      border-left: 5px solid #7c6cff;
+    }
 
-.assignment.done{
-  opacity:.45;
-  text-decoration:line-through
-}
+    .due-today h2 {
+      margin-top: 0;
+      color: #7c6cff;
+    }
 
-.assignment input{
-  margin-right:7px
-}
+    .due-today li {
+      margin: 8px 0;
+    }
 
-.class-name{
-  font-size:12px;
-  color:var(--color);
-  margin-top:7px
-}
+    .no-assignments {
+      color: #b5bdca;
+    }
 
-.add-box{
-  background:rgba(27,31,40,.94);
-  border-radius:12px;
-  padding:18px;
-  margin-top:22px
-}
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
 
-input,select{
-  padding:11px;
-  border-radius:7px;
-  border:1px solid #414858;
-  background:#252a35;
-  color:white;
-  margin:5px;
-  width:220px
-}
+    .day {
+      padding: 13px;
+      min-height: 450px;
+    }
 
-.add-button{
-  background:#7c6cff
-}
+    .today {
+      outline: 2px solid #7c6cff;
+    }
 
-@media(max-width:800px){
-  .calendar{
-    grid-template-columns:1fr
-  }
+    .day-name {
+      color: #b5bdca;
+      font-weight: bold;
+    }
 
-  .toolbar{
-    flex-wrap:wrap
-  }
+    .day-number {
+      font-size: 26px;
+      margin: 7px 0 20px;
+    }
 
-  .toolbar h2{
-    min-width:100%
-  }
-}
-</style>
+    .assignment {
+      background: #252a35;
+      border-left: 5px solid var(--color);
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    .assignment.done {
+      opacity: .45;
+      text-decoration: line-through;
+    }
+
+    .assignment input {
+      margin-right: 7px;
+    }
+
+    .class-name {
+      font-size: 12px;
+      color: var(--color);
+      margin-top: 7px;
+    }
+
+    .add-box {
+      padding: 18px;
+      margin-top: 22px;
+    }
+
+    input,
+    select {
+      padding: 11px;
+      border-radius: 7px;
+      border: 1px solid #414858;
+      background: #252a35;
+      color: white;
+      margin: 5px;
+      width: 220px;
+    }
+
+    .add-button {
+      background: #7c6cff;
+    }
+
+    @media (max-width: 800px) {
+      .calendar {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        flex-wrap: wrap;
+      }
+
+      .toolbar h2 {
+        min-width: 100%;
+      }
+    }
+  </style>
 </head>
 
 <body class="tech">
-<div class="app">
-  <h1>StudyCal</h1>
-  <div class="subtitle">Your school assignments</div>
+  <div class="app">
+    <h1>StudyCal</h1>
+    <div class="subtitle">Your school assignments</div>
 
-  <div class="toolbar">
-    <button onclick="moveWeek(-7)">← Previous</button>
-    <h2 id="weekTitle"></h2>
-    <button onclick="moveWeek(7)">Next →</button>
-    <button onclick="goToday()">Today</button>
+    <div class="toolbar">
+      <button id="previousButton">← Previous</button>
+      <h2 id="weekTitle"></h2>
+      <button id="nextButton">Next →</button>
+      <button id="todayButton">Today</button>
+      <button class="theme-button" id="themeButton">
+        Background: Tech
+      </button>
+    </div>
 
-    <!-- The parentheses make the button work -->
-    <button class="theme-button" onclick="changeBackground()">
-      Background: Tech
-    </button>
+    <div id="dueToday" class="due-today"></div>
+    <div id="calendar" class="calendar"></div>
+
+    <div class="add-box">
+      <h2>Add an assignment</h2>
+
+      <input id="assignmentName" placeholder="Assignment name">
+
+      <select id="assignmentClass">
+        <option>Grammar</option>
+        <option>Math</option>
+        <option>Spanish</option>
+        <option>Reading</option>
+        <option>Science</option>
+        <option>Social Studies</option>
+        <option>IXL</option>
+      </select>
+
+      <input id="assignmentDate" type="date">
+
+      <button class="add-button" id="addButton">
+        ＋ Add
+      </button>
+    </div>
   </div>
 
-  <div id="dueToday" class="due-today"></div>
+  <script>
+    let viewDate = new Date();
 
-  <div id="calendar" class="calendar"></div>
+    let assignments = JSON.parse(
+      localStorage.getItem("studycal") || "[]"
+    );
 
-  <div class="add-box">
-    <h2>Add an assignment</h2>
+    const colors = {
+      Math: "#f2c94c",
+      Grammar: "#4d9cff",
+      Spanish: "#45b8ff",
+      Reading: "#ff5c5c",
+      Science: "#a875ff",
+      "Social Studies": "#45c978",
+      IXL: "#f2994a"
+    };
 
-    <input id="assignmentName" placeholder="Assignment name">
+    const backgrounds = [
+      "tech",
+      "nature",
+      "underwater",
+      "city",
+      "landscapes",
+      "code",
+      "sunset",
+      "galaxy",
+      "aurora",
+      "desert",
+      "blossom",
+      "neon"
+    ];
 
-    <select id="assignmentClass">
-      <option>Grammar</option>
-      <option>Math</option>
-      <option>Spanish</option>
-      <option>Reading</option>
-      <option>Science</option>
-      <option>Social Studies</option>
-      <option>IXL</option>
-    </select>
+    let currentBackground =
+      localStorage.getItem("studycalBackground") || "tech";
 
-    <input id="assignmentDate" type="date">
-    <button class="add-button" onclick="addAssignment()">＋ Add</button>
-  </div>
-</div>
+    function dateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
 
-<script>
-let viewDate = new Date();
-let assignments = JSON.parse(localStorage.getItem("studycal")) || [];
+      return `${year}-${month}-${day}`;
+    }
 
-const colors = {
-  Math:"#f2c94c",
-  Grammar:"#4d9cff",
-  Spanish:"#45b8ff",
-  Reading:"#ff5c5c",
-  Science:"#a875ff",
-  "Social Studies":"#45c978",
-  IXL:"#f2994a"
-};
+    function monday(date) {
+      const result = new Date(date);
+      const day = result.getDay();
 
-const backgrounds = ["tech","nature","underwater"];
+      result.setDate(
+        result.getDate() - (day === 0 ? 6 : day - 1)
+      );
 
-let currentBackground =
-  localStorage.getItem("studycalBackground") || "tech";
+      return result;
+    }
 
-function dateKey(d){
-  let year = d.getFullYear();
-  let month = String(d.getMonth() + 1).padStart(2,"0");
-  let day = String(d.getDate()).padStart(2,"0");
+    function save() {
+      localStorage.setItem(
+        "studycal",
+        JSON.stringify(assignments)
+      );
+    }
 
-  return `${year}-${month}-${day}`;
-}
+    function updateBackground() {
+      document.body.classList.remove(
+        "tech",
+        "nature",
+        "underwater",
+        "city",
+        "landscapes",
+        "code",
+        "sunset",
+        "galaxy",
+        "aurora",
+        "desert",
+        "blossom",
+        "neon"
+      );
 
-function monday(d){
-  let x = new Date(d);
-  let day = x.getDay();
+      document.body.classList.add(currentBackground);
 
-  x.setDate(x.getDate() - (day === 0 ? 6 : day - 1));
+      document.getElementById("themeButton").textContent =
+        "Background: " +
+        currentBackground.charAt(0).toUpperCase() +
+        currentBackground.slice(1);
+    }
 
-  return x;
-}
+    function changeBackground() {
+      const currentIndex =
+        backgrounds.indexOf(currentBackground);
 
-function save(){
-  localStorage.setItem("studycal",JSON.stringify(assignments));
-}
+      const nextIndex =
+        (currentIndex + 1) % backgrounds.length;
 
-function updateBackground(){
-  document.body.classList.remove("tech","nature","underwater");
-  document.body.classList.add(currentBackground);
+      currentBackground = backgrounds[nextIndex];
 
-  document.querySelector(".theme-button").textContent =
-    "Background: " +
-    currentBackground.charAt(0).toUpperCase() +
-    currentBackground.slice(1);
-}
+      localStorage.setItem(
+        "studycalBackground",
+        currentBackground
+      );
 
-function changeBackground(){
-  let index = backgrounds.indexOf(currentBackground);
+      updateBackground();
+    }
 
-  currentBackground =
-    backgrounds[(index + 1) % backgrounds.length];
+    function addRepeatingAssignments() {
+      const start = new Date();
 
-  localStorage.setItem(
-    "studycalBackground",
-    currentBackground
-  );
+      for (let i = 0; i < 365; i++) {
+        const dateObject = new Date(start);
+        dateObject.setDate(start.getDate() + i);
 
-  updateBackground();
-}
+        const day = dateObject.getDay();
+        const date = dateKey(dateObject);
 
-function addRepeatingAssignments(){
-  let start = new Date();
+        function addAssignmentIfMissing(name, className) {
+          const alreadyExists = assignments.some(assignment =>
+            assignment.name === name &&
+            assignment.className === className &&
+            assignment.date === date
+          );
 
-  for(let i = 0; i < 365; i++){
-    let d = new Date(start);
-    d.setDate(start.getDate() + i);
+          if (!alreadyExists) {
+            assignments.push({
+              name: name,
+              className: className,
+              date: date,
+              done: false
+            });
+          }
+        }
 
-    let day = d.getDay();
-    let date = dateKey(d);
+        if (day >= 1 && day <= 5) {
+          addAssignmentIfMissing("Math pages", "Math");
+          addAssignmentIfMissing("2 rounds of math facts", "Math");
+          addAssignmentIfMissing("Spanish flashcards", "Spanish");
+        }
 
-    function add(name,className){
-      if(!assignments.some(a =>
-        a.name === name &&
-        a.date === date
-      )){
-        assignments.push({
-          name:name,
-          className:className,
-          date:date,
-          done:false
+        if (day === 1 || day === 4) {
+          addAssignmentIfMissing("Spanish lesson", "Spanish");
+        }
+
+        if (day >= 3 && day <= 5) {
+          addAssignmentIfMissing("Science pages", "Science");
+          addAssignmentIfMissing("Reading assignment", "Reading");
+          addAssignmentIfMissing("10 minutes of IXL", "IXL");
+        }
+
+        if (day === 1 || day === 2) {
+          addAssignmentIfMissing("Social Studies pages", "Social Studies");
+          addAssignmentIfMissing("Grammar lesson", "Grammar");
+        }
+      }
+
+      save();
+    }
+
+    function renderDueToday() {
+      const today = dateKey(new Date());
+
+      const dueToday = assignments.filter(assignment =>
+        assignment.date === today
+      );
+
+      const dueTodayBox =
+        document.getElementById("dueToday");
+
+      dueTodayBox.innerHTML = "<h2>Due Today</h2>";
+
+      if (dueToday.length === 0) {
+        const message = document.createElement("div");
+        message.className = "no-assignments";
+        message.textContent = "Nothing is due today.";
+        dueTodayBox.appendChild(message);
+        return;
+      }
+
+      const list = document.createElement("ul");
+
+      dueToday.forEach(assignment => {
+        const item = document.createElement("li");
+
+        if (assignment.done) {
+          item.className = "complete";
+        }
+
+        item.textContent =
+          `${assignment.name} — ${assignment.className}` +
+          (assignment.done ? " ✓" : "");
+
+        list.appendChild(item);
+      });
+
+      dueTodayBox.appendChild(list);
+    }
+
+    function render() {
+      renderDueToday();
+
+      const start = monday(viewDate);
+      const end = new Date(start);
+
+      end.setDate(start.getDate() + 4);
+
+      document.getElementById("weekTitle").textContent =
+        start.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        }) +
+        " – " +
+        end.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
         });
+
+      const calendar =
+        document.getElementById("calendar");
+
+      calendar.innerHTML = "";
+
+      for (let i = 0; i < 5; i++) {
+        const dateObject = new Date(start);
+        dateObject.setDate(start.getDate() + i);
+
+        const date = dateKey(dateObject);
+        const box = document.createElement("div");
+
+        box.className =
+          "day" +
+          (date === dateKey(new Date()) ? " today" : "");
+
+        const dayName = document.createElement("div");
+        dayName.className = "day-name";
+        dayName.textContent =
+          dateObject.toLocaleDateString("en-US", {
+            weekday: "long"
+          });
+
+        const dayNumber = document.createElement("div");
+        dayNumber.className = "day-number";
+        dayNumber.textContent = dateObject.getDate();
+
+        box.appendChild(dayName);
+        box.appendChild(dayNumber);
+
+        assignments
+          .filter(assignment => assignment.date === date)
+          .forEach(assignment => {
+            const item = document.createElement("div");
+
+            item.className =
+              "assignment" +
+              (assignment.done ? " done" : "");
+
+            item.style.setProperty(
+              "--color",
+              colors[assignment.className] || "#7c6cff"
+            );
+
+            const label = document.createElement("label");
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+            checkbox.checked = assignment.done;
+
+            checkbox.addEventListener("change", function() {
+              assignment.done = checkbox.checked;
+              save();
+              render();
+            });
+
+            label.appendChild(checkbox);
+            label.appendChild(
+              document.createTextNode(assignment.name)
+            );
+
+            const className = document.createElement("div");
+            className.className = "class-name";
+            className.textContent = assignment.className;
+
+            item.appendChild(label);
+            item.appendChild(className);
+            box.appendChild(item);
+          });
+
+        calendar.appendChild(box);
       }
     }
 
-    if(day >= 1 && day <= 5){
-      add("Math pages","Math");
-      add("2 rounds of math facts","Math");
-      add("Spanish flashcards","Spanish");
-    }
+    function addAssignment() {
+      const nameInput =
+        document.getElementById("assignmentName");
 
-    if(day === 1 || day === 4){
-      add("Spanish lesson","Spanish");
-    }
+      const classInput =
+        document.getElementById("assignmentClass");
 
-    if(day >= 3 && day <= 5){
-      add("Science pages","Science");
-      add("Reading assignment","Reading");
-      add("10 minutes of IXL","IXL");
-    }
+      const dateInput =
+        document.getElementById("assignmentDate");
 
-    if(day === 1 || day === 2){
-      add("Social Studies pages","Social Studies");
-      add("Grammar lesson","Grammar");
-    }
-  }
+      const name = nameInput.value.trim();
+      const className = classInput.value;
+      const date = dateInput.value;
 
-  save();
-}
+      if (!name || !date) {
+        alert("Please enter an assignment and date.");
+        return;
+      }
 
-function renderDueToday(){
-  let today = dateKey(new Date());
-
-  let dueToday = assignments.filter(a =>
-    a.date === today
-  );
-
-  let box = document.getElementById("dueToday");
-
-  if(dueToday.length === 0){
-    box.innerHTML = `
-      <h2>Due Today</h2>
-      <div class="no-assignments">
-        Nothing is due today.
-      </div>
-    `;
-
-    return;
-  }
-
-  box.innerHTML = `
-    <h2>Due Today</h2>
-    <ul>
-      ${dueToday.map(a => `
-        <li class="${a.done ? "complete" : ""}">
-          ${a.name} — ${a.className}
-          ${a.done ? " ✓" : ""}
-        </li>
-      `).join("")}
-    </ul>
-  `;
-}
-
-function render(){
-  renderDueToday();
-
-  let start = monday(viewDate);
-
-  let end = new Date(start);
-  end.setDate(start.getDate() + 4);
-
-  document.getElementById("weekTitle").textContent =
-    start.toLocaleDateString("en-US",{
-      month:"short",
-      day:"numeric"
-    }) +
-    " – " +
-    end.toLocaleDateString("en-US",{
-      month:"short",
-      day:"numeric"
-    });
-
-  let calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
-
-  for(let i = 0; i < 5; i++){
-    let d = new Date(start);
-    d.setDate(start.getDate() + i);
-
-    let date = dateKey(d);
-    let box = document.createElement("div");
-
-    box.className =
-      "day" +
-      (date === dateKey(new Date()) ? " today" : "");
-
-    box.innerHTML =
-      "<div class='day-name'>" +
-      d.toLocaleDateString("en-US",{
-        weekday:"long"
-      }) +
-      "</div>" +
-
-      "<div class='day-number'>" +
-      d.getDate() +
-      "</div>";
-
-    assignments
-      .filter(a => a.date === date)
-      .forEach(a => {
-        let item = document.createElement("div");
-
-        item.className =
-          "assignment" +
-          (a.done ? " done" : "");
-
-        item.style.setProperty(
-          "--color",
-          colors[a.className]
-        );
-
-        item.innerHTML =
-          "<label>" +
-          "<input type='checkbox' " +
-          (a.done ? "checked" : "") +
-          ">" +
-          a.name +
-          "</label>" +
-
-          "<div class='class-name'>" +
-          a.className +
-          "</div>";
-
-        item.querySelector("input").onchange = () => {
-          a.done = !a.done;
-          save();
-          render();
-        };
-
-        box.appendChild(item);
+      assignments.push({
+        name: name,
+        className: className,
+        date: date,
+        done: false
       });
 
-    calendar.appendChild(box);
-  }
-}
+      save();
 
-function addAssignment(){
-  let name =
-    document.getElementById("assignmentName").value;
+      nameInput.value = "";
+      dateInput.value = "";
 
-  let className =
-    document.getElementById("assignmentClass").value;
+      render();
+    }
 
-  let date =
-    document.getElementById("assignmentDate").value;
+    function moveWeek(numberOfDays) {
+      viewDate.setDate(viewDate.getDate() + numberOfDays);
+      render();
+    }
 
-  if(!name || !date){
-    alert("Please enter an assignment and date.");
-    return;
-  }
+    function goToday() {
+      viewDate = new Date();
+      render();
+    }
 
-  assignments.push({
-    name:name,
-    className:className,
-    date:date,
-    done:false
-  });
+    document
+      .getElementById("previousButton")
+      .addEventListener("click", function() {
+        moveWeek(-7);
+      });
 
-  save();
+    document
+      .getElementById("nextButton")
+      .addEventListener("click", function() {
+        moveWeek(7);
+      });
 
-  document.getElementById("assignmentName").value = "";
+    document
+      .getElementById("todayButton")
+      .addEventListener("click", goToday);
 
-  render();
-}
+    document
+      .getElementById("themeButton")
+      .addEventListener("click", changeBackground);
 
-function moveWeek(number){
-  viewDate.setDate(viewDate.getDate() + number);
-  render();
-}
+    document
+      .getElementById("addButton")
+      .addEventListener("click", addAssignment);
 
-function goToday(){
-  viewDate = new Date();
-  render();
-}
-
-addRepeatingAssignments();
-updateBackground();
-render();
-</script>
+    updateBackground();
+    addRepeatingAssignments();
+    render();
+  </script>
 </body>
-</html></pre>
+</html>
+
+
+
+</pre>
         </body>
     </html>
