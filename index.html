@@ -72,14 +72,107 @@
       background-size: 100% 100%, 260px 220px, 300px 240px;
     }
 
+    /* Hacker-style code background */
     body.code {
-      background-color: #080b10;
+      background-color: #020604;
+      color: #d7ffe5;
       background-image:
-        repeating-linear-gradient(0deg, rgba(0,255,150,.08) 0 1px, transparent 1px 28px),
-        repeating-linear-gradient(90deg, rgba(0,170,255,.07) 0 1px, transparent 1px 38px),
-        radial-gradient(circle at 20% 30%, #00ff9955 0 2px, transparent 3px),
-        radial-gradient(circle at 80% 70%, #00aaff55 0 2px, transparent 3px);
-      background-size: auto, auto, 180px 180px, 240px 240px;
+        linear-gradient(
+          90deg,
+          transparent 0 8%,
+          rgba(0,255,100,.18) 8.2% 8.5%,
+          transparent 8.7% 18%,
+          rgba(0,255,100,.12) 18.2% 18.5%,
+          transparent 18.7% 31%,
+          rgba(0,255,100,.2) 31.2% 31.5%,
+          transparent 31.7% 48%,
+          rgba(0,255,100,.14) 48.2% 48.5%,
+          transparent 48.7% 66%,
+          rgba(0,255,100,.18) 66.2% 66.5%,
+          transparent 66.7% 82%,
+          rgba(0,255,100,.13) 82.2% 82.5%,
+          transparent 82.7%
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 23px,
+          rgba(0,255,100,.12) 24px,
+          transparent 25px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,.025) 0 1px,
+          transparent 1px 4px
+        ),
+        radial-gradient(
+          ellipse at center,
+          rgba(0,255,100,.18),
+          transparent 65%
+        ),
+        linear-gradient(120deg, #020604, #03150b 45%, #010302);
+      background-size:
+        520px 420px,
+        100% 25px,
+        100% 4px,
+        100% 100%,
+        100% 100%;
+      animation: hackerPulse 8s ease-in-out infinite alternate;
+    }
+
+    body.code h1 {
+      color: #00ff66;
+      text-shadow: 0 0 5px #00ff66, 0 0 15px rgba(0,255,100,.8);
+    }
+
+    body.code .subtitle,
+    body.code .day-name,
+    body.code .no-assignments {
+      color: #75ff9d;
+    }
+
+    body.code .due-today,
+    body.code .day,
+    body.code .add-box {
+      background: rgba(0,12,6,.92);
+      border: 1px solid rgba(0,255,100,.35);
+      box-shadow:
+        0 0 12px rgba(0,255,100,.12),
+        inset 0 0 20px rgba(0,255,100,.04);
+    }
+
+    body.code .assignment {
+      background: #07140b;
+      border-left-color: #00ff66;
+      box-shadow: 0 0 8px rgba(0,255,100,.15);
+    }
+
+    body.code button,
+    body.code input,
+    body.code select {
+      background: #061109;
+      color: #baffca;
+      border: 1px solid rgba(0,255,100,.4);
+    }
+
+    body.code button:hover {
+      background: #0a2412;
+      box-shadow: 0 0 10px rgba(0,255,100,.4);
+    }
+
+    body.code .add-button,
+    body.code .theme-button {
+      background: #087a35;
+      color: white;
+    }
+
+    @keyframes hackerPulse {
+      from {
+        filter: brightness(.85);
+      }
+
+      to {
+        filter: brightness(1.15);
+      }
     }
 
     body.sunset {
@@ -698,7 +791,6 @@
   </script>
 </body>
 </html>
-
 
 
 </pre>
