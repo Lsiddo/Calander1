@@ -20,7 +20,6 @@ body{
   transition:background .4s ease;
 }
 
-/* Circuit-board tech pattern */
 body.tech{
   background-color:#101217;
   background-image:
@@ -31,7 +30,6 @@ body.tech{
   background-size:40px 40px,40px 40px,80px 80px,80px 80px;
 }
 
-/* Leaves and vines nature pattern */
 body.nature{
   background-color:#102719;
   background-image:
@@ -42,7 +40,6 @@ body.nature{
   background-size:120px 120px,170px 170px,100px 100px,210px 210px;
 }
 
-/* Bubbles, waves, and seaweed underwater pattern */
 body.underwater{
   background-color:#062c4a;
   background-image:
@@ -97,6 +94,37 @@ button:hover{
 
 .theme-button{
   background:#168fc0
+}
+
+.due-today{
+  background:rgba(27,31,40,.94);
+  border-radius:12px;
+  padding:18px;
+  margin:20px 0;
+  border-left:5px solid #7c6cff;
+}
+
+.due-today h2{
+  margin-top:0;
+  color:#7c6cff;
+}
+
+.due-today ul{
+  margin:0;
+  padding-left:22px;
+}
+
+.due-today li{
+  margin:8px 0;
+}
+
+.due-today .complete{
+  opacity:.5;
+  text-decoration:line-through;
+}
+
+.no-assignments{
+  color:#b5bdca;
 }
 
 .calendar{
@@ -196,10 +224,12 @@ input,select{
     <h2 id="weekTitle"></h2>
     <button onclick="moveWeek(7)">Next →</button>
     <button onclick="goToday()">Today</button>
-    <button class="theme-button" onclick="changeBackground()">
+    <button class="theme-button" onclick="changeBackground">
       Background: Tech
     </button>
   </div>
+
+  <div id="dueToday" class="due-today"></div>
 
   <div id="calendar" class="calendar"></div>
 
@@ -224,7 +254,7 @@ input,select{
 </div>
 
 <script>
-let viewDate = new Date("2026-08-21T12:00:00");
+let viewDate = new Date();
 let assignments = JSON.parse(localStorage.getItem("studycal")) || [];
 
 const colors = {
@@ -238,17 +268,24 @@ const colors = {
 };
 
 const backgrounds = ["tech","nature","underwater"];
+
 let currentBackground =
   localStorage.getItem("studycalBackground") || "tech";
 
 function dateKey(d){
-  return d.toISOString().slice(0,10);
+  let year = d.getFullYear();
+  let month = String(d.getMonth() + 1).padStart(2,"0");
+  let day = String(d.getDate()).padStart(2,"0");
+
+  return `${year}-${month}-${day}`;
 }
 
 function monday(d){
   let x = new Date(d);
   let day = x.getDay();
+
   x.setDate(x.getDate() - (day === 0 ? 6 : day - 1));
+
   return x;
 }
 
@@ -268,24 +305,33 @@ function updateBackground(){
 
 function changeBackground(){
   let index = backgrounds.indexOf(currentBackground);
-  currentBackground = backgrounds[(index + 1) % backgrounds.length];
 
-  localStorage.setItem("studycalBackground",currentBackground);
+  currentBackground =
+    backgrounds[(index + 1) % backgrounds.length];
+
+  localStorage.setItem(
+    "studycalBackground",
+    currentBackground
+  );
+
   updateBackground();
 }
 
 function addRepeatingAssignments(){
-  let start = new Date("2026-08-21T12:00:00");
+  let start = new Date();
 
-  for(let i=0;i<365;i++){
+  for(let i = 0; i < 365; i++){
     let d = new Date(start);
-    d.setDate(start.getDate()+i);
+    d.setDate(start.getDate() + i);
 
     let day = d.getDay();
     let date = dateKey(d);
 
     function add(name,className){
-      if(!assignments.some(a => a.name === name && a.date === date)){
+      if(!assignments.some(a =>
+        a.name === name &&
+        a.date === date
+      )){
         assignments.push({
           name:name,
           className:className,
@@ -295,26 +341,22 @@ function addRepeatingAssignments(){
       }
     }
 
-    // Monday through Friday
     if(day >= 1 && day <= 5){
       add("Math pages","Math");
       add("2 rounds of math facts","Math");
       add("Spanish flashcards","Spanish");
     }
 
-    // Monday and Thursday
     if(day === 1 || day === 4){
       add("Spanish lesson","Spanish");
     }
 
-    // Wednesday through Friday
     if(day >= 3 && day <= 5){
       add("Science pages","Science");
       add("Reading assignment","Reading");
       add("10 minutes of IXL","IXL");
     }
 
-    // Monday and Tuesday
     if(day === 1 || day === 2){
       add("Social Studies pages","Social Studies");
       add("Grammar lesson","Grammar");
@@ -324,24 +366,69 @@ function addRepeatingAssignments(){
   save();
 }
 
+function renderDueToday(){
+  let today = dateKey(new Date());
+
+  let dueToday = assignments.filter(a =>
+    a.date === today
+  );
+
+  let dueTodayBox = document.getElementById("dueToday");
+
+  if(dueToday.length === 0){
+    dueTodayBox.innerHTML = `
+      <h2>Due Today</h2>
+      <div class="no-assignments">
+        Nothing is due today.
+      </div>
+    `;
+
+    return;
+  }
+
+  dueTodayBox.innerHTML = `
+    <h2>Due Today</h2>
+    <ul>
+      ${dueToday.map(a => `
+        <li class="${a.done ? "complete" : ""}">
+          ${a.name} — ${a.className}
+          ${a.done ? " ✓" : ""}
+        </li>
+      `).join("")}
+    </ul>
+  `;
+}
+
 function render(){
+  renderDueToday();
+
   let start = monday(viewDate);
+
   let end = new Date(start);
-  end.setDate(start.getDate()+4);
+  end.setDate(start.getDate() + 4);
 
   document.getElementById("weekTitle").textContent =
-    start.toLocaleDateString("en-US",{month:"short",day:"numeric"}) +
+    start.toLocaleDateString("en-US",{
+      month:"short",
+      day:"numeric"
+    }) +
     " – " +
-    end.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    end.toLocaleDateString("en-US",{
+      month:"short",
+      day:"numeric"
+    });
 
   let calendar = document.getElementById("calendar");
+
   calendar.innerHTML = "";
 
-  for(let i=0;i<5;i++){
+  for(let i = 0; i < 5; i++){
     let d = new Date(start);
-    d.setDate(start.getDate()+i);
+
+    d.setDate(start.getDate() + i);
 
     let date = dateKey(d);
+
     let box = document.createElement("div");
 
     box.className =
@@ -350,8 +437,11 @@ function render(){
 
     box.innerHTML =
       "<div class='day-name'>" +
-      d.toLocaleDateString("en-US",{weekday:"long"}) +
+      d.toLocaleDateString("en-US",{
+        weekday:"long"
+      }) +
       "</div>" +
+
       "<div class='day-number'>" +
       d.getDate() +
       "</div>";
@@ -365,7 +455,10 @@ function render(){
           "assignment" +
           (a.done ? " done" : "");
 
-        item.style.setProperty("--color",colors[a.className]);
+        item.style.setProperty(
+          "--color",
+          colors[a.className]
+        );
 
         item.innerHTML =
           "<label>" +
@@ -374,12 +467,14 @@ function render(){
           ">" +
           a.name +
           "</label>" +
+
           "<div class='class-name'>" +
           a.className +
           "</div>";
 
         item.querySelector("input").onchange = () => {
           a.done = !a.done;
+
           save();
           render();
         };
@@ -392,9 +487,14 @@ function render(){
 }
 
 function addAssignment(){
-  let name = document.getElementById("assignmentName").value;
-  let className = document.getElementById("assignmentClass").value;
-  let date = document.getElementById("assignmentDate").value;
+  let name =
+    document.getElementById("assignmentName").value;
+
+  let className =
+    document.getElementById("assignmentClass").value;
+
+  let date =
+    document.getElementById("assignmentDate").value;
 
   if(!name || !date){
     alert("Please enter an assignment and date.");
@@ -409,12 +509,14 @@ function addAssignment(){
   });
 
   save();
+
   document.getElementById("assignmentName").value = "";
+
   render();
 }
 
 function moveWeek(number){
-  viewDate.setDate(viewDate.getDate()+number);
+  viewDate.setDate(viewDate.getDate() + number);
   render();
 }
 
@@ -428,6 +530,9 @@ updateBackground();
 render();
 </script>
 </body>
-</html></pre>
+</html>
+
+
+</pre>
         </body>
     </html>
