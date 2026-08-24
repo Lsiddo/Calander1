@@ -63,6 +63,7 @@ input,select{padding:11px;border-radius:7px;border:1px solid #414858;background:
       <option>Reading</option>
       <option>Science</option>
       <option>Social Studies</option>
+      <option>IXL</option>
     </select>
 
     <input id="assignmentDate" type="date">
@@ -80,7 +81,8 @@ const colors = {
   Spanish:"#45b8ff",
   Reading:"#ff5c5c",
   Science:"#a875ff",
-  "Social Studies":"#45c978"
+  "Social Studies":"#45c978",
+  IXL:"#f2994a"
 };
 
 function dateKey(d){
@@ -136,6 +138,7 @@ function addRepeatingAssignments(){
     if(day >= 3 && day <= 5){
       add("Science pages", "Science");
       add("Reading assignment", "Reading");
+      add("10 minutes of IXL", "IXL");
     }
 
     // Monday and Tuesday
