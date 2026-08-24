@@ -2,8 +2,9 @@
         <head><title>Downloaded HTML</title></head>
         <body>
             <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyCal</title>
 
@@ -14,37 +15,43 @@ body{
   margin:0;
   padding:24px;
   color:#f4f5f7;
-  font-family:Arial;
-  background:#101217;
+  font-family:Arial,sans-serif;
+  background-color:#101217;
   transition:background .4s ease;
 }
 
+/* Circuit-board tech pattern */
 body.tech{
-  background:
-    linear-gradient(rgba(16,18,23,.88),rgba(16,18,23,.88)),
-    repeating-linear-gradient(
-      45deg,
-      #101217 0,
-      #101217 10px,
-      #171b25 10px,
-      #171b25 12px
-    );
+  background-color:#101217;
+  background-image:
+    linear-gradient(90deg,rgba(124,108,255,.18) 1px,transparent 1px),
+    linear-gradient(rgba(124,108,255,.18) 1px,transparent 1px),
+    linear-gradient(90deg,transparent 48%,rgba(77,156,255,.35) 49%,rgba(77,156,255,.35) 51%,transparent 52%),
+    linear-gradient(transparent 48%,rgba(77,156,255,.35) 49%,rgba(77,156,255,.35) 51%,transparent 52%);
+  background-size:40px 40px,40px 40px,80px 80px,80px 80px;
 }
 
+/* Leaves and vines nature pattern */
 body.nature{
-  background:
-    linear-gradient(rgba(20,70,40,.72),rgba(8,35,22,.88)),
-    radial-gradient(circle at 20% 20%,#64b96b,transparent 25%),
-    radial-gradient(circle at 80% 10%,#2c8c55,transparent 30%),
-    #123b25;
+  background-color:#102719;
+  background-image:
+    radial-gradient(ellipse at 20% 30%,transparent 0 12px,#5c9f62 13px 15px,transparent 16px),
+    radial-gradient(ellipse at 75% 70%,transparent 0 14px,#397a49 15px 17px,transparent 18px),
+    radial-gradient(ellipse at 55% 15%,transparent 0 10px,#78b86c 11px 13px,transparent 14px),
+    repeating-linear-gradient(65deg,transparent 0 35px,rgba(105,180,104,.3) 36px 38px,transparent 39px 75px);
+  background-size:120px 120px,170px 170px,100px 100px,210px 210px;
 }
 
+/* Bubbles, waves, and seaweed underwater pattern */
 body.underwater{
-  background:
-    linear-gradient(rgba(0,75,115,.62),rgba(0,20,55,.9)),
-    radial-gradient(circle at 25% 20%,#36c9e8,transparent 18%),
-    radial-gradient(circle at 75% 65%,#1266b0,transparent 30%),
-    #031c3c;
+  background-color:#062c4a;
+  background-image:
+    radial-gradient(circle at 20px 30px,transparent 0 7px,rgba(150,235,255,.7) 8px 10px,transparent 11px),
+    radial-gradient(circle at 90px 80px,transparent 0 12px,rgba(120,220,255,.5) 13px 15px,transparent 16px),
+    radial-gradient(circle at 160px 40px,transparent 0 5px,rgba(190,245,255,.7) 6px 8px,transparent 9px),
+    repeating-radial-gradient(ellipse at 50% 100%,transparent 0 25px,rgba(41,160,190,.35) 26px 29px,transparent 30px 55px),
+    repeating-linear-gradient(80deg,transparent 0 60px,rgba(35,150,115,.45) 61px 65px,transparent 66px 110px);
+  background-size:180px 150px,240px 200px,190px 170px,100% 180px,150px 100%;
 }
 
 .app{
@@ -88,6 +95,10 @@ button:hover{
   filter:brightness(1.2)
 }
 
+.theme-button{
+  background:#168fc0
+}
+
 .calendar{
   display:grid;
   grid-template-columns:repeat(5,1fr);
@@ -95,7 +106,7 @@ button:hover{
 }
 
 .day{
-  background:rgba(27,31,40,.93);
+  background:rgba(27,31,40,.94);
   border-radius:12px;
   padding:13px;
   min-height:450px
@@ -139,7 +150,7 @@ button:hover{
 }
 
 .add-box{
-  background:rgba(27,31,40,.93);
+  background:rgba(27,31,40,.94);
   border-radius:12px;
   padding:18px;
   margin-top:22px
@@ -157,10 +168,6 @@ input,select{
 
 .add-button{
   background:#7c6cff
-}
-
-.theme-button{
-  background:#168fc0
 }
 
 @media(max-width:800px){
@@ -212,7 +219,6 @@ input,select{
     </select>
 
     <input id="assignmentDate" type="date">
-
     <button class="add-button" onclick="addAssignment()">＋ Add</button>
   </div>
 </div>
@@ -231,7 +237,7 @@ const colors = {
   IXL:"#f2994a"
 };
 
-const backgrounds = ["tech", "nature", "underwater"];
+const backgrounds = ["tech","nature","underwater"];
 let currentBackground =
   localStorage.getItem("studycalBackground") || "tech";
 
@@ -242,17 +248,16 @@ function dateKey(d){
 function monday(d){
   let x = new Date(d);
   let day = x.getDay();
-
   x.setDate(x.getDate() - (day === 0 ? 6 : day - 1));
   return x;
 }
 
 function save(){
-  localStorage.setItem("studycal", JSON.stringify(assignments));
+  localStorage.setItem("studycal",JSON.stringify(assignments));
 }
 
 function updateBackground(){
-  document.body.classList.remove("tech", "nature", "underwater");
+  document.body.classList.remove("tech","nature","underwater");
   document.body.classList.add(currentBackground);
 
   document.querySelector(".theme-button").textContent =
@@ -262,26 +267,24 @@ function updateBackground(){
 }
 
 function changeBackground(){
-  let currentIndex = backgrounds.indexOf(currentBackground);
+  let index = backgrounds.indexOf(currentBackground);
+  currentBackground = backgrounds[(index + 1) % backgrounds.length];
 
-  currentBackground =
-    backgrounds[(currentIndex + 1) % backgrounds.length];
-
-  localStorage.setItem("studycalBackground", currentBackground);
+  localStorage.setItem("studycalBackground",currentBackground);
   updateBackground();
 }
 
 function addRepeatingAssignments(){
   let start = new Date("2026-08-21T12:00:00");
 
-  for(let i = 0; i < 365; i++){
+  for(let i=0;i<365;i++){
     let d = new Date(start);
-    d.setDate(start.getDate() + i);
+    d.setDate(start.getDate()+i);
 
     let day = d.getDay();
     let date = dateKey(d);
 
-    function add(name, className){
+    function add(name,className){
       if(!assignments.some(a => a.name === name && a.date === date)){
         assignments.push({
           name:name,
@@ -294,27 +297,27 @@ function addRepeatingAssignments(){
 
     // Monday through Friday
     if(day >= 1 && day <= 5){
-      add("Math pages", "Math");
-      add("2 rounds of math facts", "Math");
-      add("Spanish flashcards", "Spanish");
+      add("Math pages","Math");
+      add("2 rounds of math facts","Math");
+      add("Spanish flashcards","Spanish");
     }
 
     // Monday and Thursday
     if(day === 1 || day === 4){
-      add("Spanish lesson", "Spanish");
+      add("Spanish lesson","Spanish");
     }
 
     // Wednesday through Friday
     if(day >= 3 && day <= 5){
-      add("Science pages", "Science");
-      add("Reading assignment", "Reading");
-      add("10 minutes of IXL", "IXL");
+      add("Science pages","Science");
+      add("Reading assignment","Reading");
+      add("10 minutes of IXL","IXL");
     }
 
     // Monday and Tuesday
     if(day === 1 || day === 2){
-      add("Social Studies pages", "Social Studies");
-      add("Grammar lesson", "Grammar");
+      add("Social Studies pages","Social Studies");
+      add("Grammar lesson","Grammar");
     }
   }
 
@@ -323,27 +326,20 @@ function addRepeatingAssignments(){
 
 function render(){
   let start = monday(viewDate);
-
   let end = new Date(start);
-  end.setDate(start.getDate() + 4);
+  end.setDate(start.getDate()+4);
 
   document.getElementById("weekTitle").textContent =
-    start.toLocaleDateString("en-US", {
-      month:"short",
-      day:"numeric"
-    }) +
+    start.toLocaleDateString("en-US",{month:"short",day:"numeric"}) +
     " – " +
-    end.toLocaleDateString("en-US", {
-      month:"short",
-      day:"numeric"
-    });
+    end.toLocaleDateString("en-US",{month:"short",day:"numeric"});
 
   let calendar = document.getElementById("calendar");
   calendar.innerHTML = "";
 
-  for(let i = 0; i < 5; i++){
+  for(let i=0;i<5;i++){
     let d = new Date(start);
-    d.setDate(start.getDate() + i);
+    d.setDate(start.getDate()+i);
 
     let date = dateKey(d);
     let box = document.createElement("div");
@@ -354,7 +350,7 @@ function render(){
 
     box.innerHTML =
       "<div class='day-name'>" +
-      d.toLocaleDateString("en-US", {weekday:"long"}) +
+      d.toLocaleDateString("en-US",{weekday:"long"}) +
       "</div>" +
       "<div class='day-number'>" +
       d.getDate() +
@@ -369,7 +365,7 @@ function render(){
           "assignment" +
           (a.done ? " done" : "");
 
-        item.style.setProperty("--color", colors[a.className]);
+        item.style.setProperty("--color",colors[a.className]);
 
         item.innerHTML =
           "<label>" +
@@ -413,13 +409,12 @@ function addAssignment(){
   });
 
   save();
-
   document.getElementById("assignmentName").value = "";
   render();
 }
 
 function moveWeek(number){
-  viewDate.setDate(viewDate.getDate() + number);
+  viewDate.setDate(viewDate.getDate()+number);
   render();
 }
 
