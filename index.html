@@ -16,7 +16,7 @@ body{
   padding:24px;
   color:#f4f5f7;
   font-family:Arial,sans-serif;
-  background-color:#101217;
+  background:#101217;
   transition:background .4s ease;
 }
 
@@ -107,11 +107,6 @@ button:hover{
 .due-today h2{
   margin-top:0;
   color:#7c6cff;
-}
-
-.due-today ul{
-  margin:0;
-  padding-left:22px;
 }
 
 .due-today li{
@@ -224,7 +219,9 @@ input,select{
     <h2 id="weekTitle"></h2>
     <button onclick="moveWeek(7)">Next →</button>
     <button onclick="goToday()">Today</button>
-    <button class="theme-button" onclick="changeBackground">
+
+    <!-- The parentheses make the button work -->
+    <button class="theme-button" onclick="changeBackground()">
       Background: Tech
     </button>
   </div>
@@ -373,10 +370,10 @@ function renderDueToday(){
     a.date === today
   );
 
-  let dueTodayBox = document.getElementById("dueToday");
+  let box = document.getElementById("dueToday");
 
   if(dueToday.length === 0){
-    dueTodayBox.innerHTML = `
+    box.innerHTML = `
       <h2>Due Today</h2>
       <div class="no-assignments">
         Nothing is due today.
@@ -386,7 +383,7 @@ function renderDueToday(){
     return;
   }
 
-  dueTodayBox.innerHTML = `
+  box.innerHTML = `
     <h2>Due Today</h2>
     <ul>
       ${dueToday.map(a => `
@@ -419,16 +416,13 @@ function render(){
     });
 
   let calendar = document.getElementById("calendar");
-
   calendar.innerHTML = "";
 
   for(let i = 0; i < 5; i++){
     let d = new Date(start);
-
     d.setDate(start.getDate() + i);
 
     let date = dateKey(d);
-
     let box = document.createElement("div");
 
     box.className =
@@ -474,7 +468,6 @@ function render(){
 
         item.querySelector("input").onchange = () => {
           a.done = !a.done;
-
           save();
           render();
         };
@@ -530,9 +523,6 @@ updateBackground();
 render();
 </script>
 </body>
-</html>
-
-
-</pre>
+</html></pre>
         </body>
     </html>
